@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ai-chatbot-backend
+    env: node
+    plan: free
+    rootDir: ai_chatbot/backend
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: GROQ_API_KEY
+        sync: false
+      - key: MAX_HISTORY_LENGTH
+        value: 20
+      - key: RATE_LIMIT_PER_MINUTE
+        value: 20
+      - key: SESSION_TIMEOUT_HOURS
+        value: 1
+      - key: GROQ_MODEL
+        value: llama-3.1-8b-instant
